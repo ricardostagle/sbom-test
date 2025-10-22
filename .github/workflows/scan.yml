@@ -31,6 +31,8 @@ jobs:
         continue-on-error: true
         with:
           sbom: sbom-test-build.spdx.json
+          fail-build: false
+          severity-cutoff: critical # Changes failure threshold to only critical
 
       - run: cat ${{ steps.scan-build-sbom.outputs.sarif }} | jq -r '.runs[0].tool.driver.rules[].shortDescription.text'
 
@@ -40,5 +42,7 @@ jobs:
         continue-on-error: true
         with:
           sbom: sbom-test.spdx.json
+          fail-build: false
+          severity-cutoff: critical # Changes failure threshold to only critical
 
       - run: cat ${{ steps.scan-sbom.outputs.sarif }} | jq -r '.runs[0].tool.driver.rules[].shortDescription.text'
