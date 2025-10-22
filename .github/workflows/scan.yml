@@ -15,13 +15,13 @@ jobs:
         uses: dawidd6/action-download-artifact@v2
         with:
           workflow: build.yml
-          name: sbom-summit-build.spdx.json
+          name: sbom-test-build.spdx.json
 
       - name: Download container SBOM
         uses: dawidd6/action-download-artifact@v2
         with:
           workflow: build.yml
-          name: sbom-summit.spdx.json
+          name: sbom-test.spdx.json
 
       - run: ls -alFh
 
@@ -30,7 +30,7 @@ jobs:
         id: scan-build-sbom
         continue-on-error: true
         with:
-          sbom: sbom-summit-build.spdx.json
+          sbom: sbom-test-build.spdx.json
 
       - run: cat ${{ steps.scan-build-sbom.outputs.sarif }} | jq -r '.runs[0].tool.driver.rules[].shortDescription.text'
 
@@ -39,6 +39,6 @@ jobs:
         id: scan-sbom
         continue-on-error: true
         with:
-          sbom: sbom-summit.spdx.json
+          sbom: sbom-test.spdx.json
 
       - run: cat ${{ steps.scan-sbom.outputs.sarif }} | jq -r '.runs[0].tool.driver.rules[].shortDescription.text'
